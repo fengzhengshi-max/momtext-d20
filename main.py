@@ -1,21 +1,27 @@
-"""Mom's first text: one line, written to /output/entry.txt."""
+#!/usr/bin/env python3
+"""Write one short, original entry about a mom's first text.
 
-import os
+The punchline nods to caps lock: the message itself is friendly,
+but Mom is worried the phone is making it sound like shouting.
+"""
 
-LINE = (
-    "HI KIDS ITS MOM. DONT TELL LISA ABOUT SURPRISE PARTY SATURDAY. "
-    "LISA WHY ARE YOU IN THIS CHAT?? DELETE THIS. LOVE, MOM"
+from pathlib import Path
+
+ENTRY = (
+    "Hi sweetie, this is Mom. I'm texting! "
+    "Call me so I know it worked. Also, how do I stop it shouting?"
 )
 
 
 def main() -> None:
-    path = os.environ.get("ENTRY_PATH", "/output/entry.txt")
-    parent = os.path.dirname(path)
-    if parent:
-        os.makedirs(parent, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-    print(LINE)
+    assert ENTRY.strip() == ENTRY
+    assert "\n" not in ENTRY
+    assert 0 < len(ENTRY) <= 120, f"entry is {len(ENTRY)} characters"
+
+    output = Path("/output/entry.txt")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(ENTRY + "\n", encoding="utf-8")
+    print(f"{ENTRY} ({len(ENTRY)} chars)")
 
 
 if __name__ == "__main__":
